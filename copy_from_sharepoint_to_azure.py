@@ -1,13 +1,17 @@
+import os
+from getpass import getpass
+
 from office365.runtime.auth.authentication_context import AuthenticationContext
 from office365.sharepoint.client_context import ClientContext
 from office365.sharepoint.files.file import File
 from office365.sharepoint.files.folder import Folder
 
-# SharePoint credentials
-username = "pallab.maji@gahanai.com"
-password = "Ir0|\|m@n"
-site_url = "https://gahanaiprivatelimited287.sharepoint.com/sites/Datasets"
-library_name = "EyeGlassDataset"
+# SharePoint credentials come from the environment (same names as sharepoint_apis/.env).
+# Never hardcode them here.
+username = os.environ.get("sharepoint_email") or input("SharePoint email: ")
+password = os.environ.get("sharepoint_password") or getpass("SharePoint password: ")
+site_url = os.environ.get("sharepoint_url_site", "https://gahanaiprivatelimited287.sharepoint.com/sites/Datasets")
+library_name = os.environ.get("sharepoint_document_library", "EyeGlassDataset")
 
 # Connect to SharePoint site
 
